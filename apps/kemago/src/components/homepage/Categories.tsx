@@ -1,6 +1,6 @@
 import { View, ScrollView, Pressable } from "react-native";
 import { FlashList } from "@shopify/flash-list";
-import { AppText } from "../AppText";
+import { AppText } from "../ui/AppText";
 
 type CategoryProps = {
 	id: string;

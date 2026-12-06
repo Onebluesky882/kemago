@@ -1,6 +1,6 @@
 import { FlashList } from "@shopify/flash-list";
 import { Pressable, View } from "react-native";
-import { AppText } from "../AppText";
+import { AppText } from "../ui/AppText";
 
 type ActivityProps = {
 	id: string;

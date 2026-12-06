@@ -1,6 +1,6 @@
 import { View, ScrollView, Pressable, Image } from "react-native";
 
-import { AppText } from "@/components/AppText";
+import { AppText } from "@/components/ui/AppText";
 import { activities, categories, events, users } from "@/mock/homepage";
 import EventComming from "@/components/homepage/EventComming";
 import Greeting from "@/components/homepage/Greeting";
@@ -20,15 +20,18 @@ export default function HomeScreen() {
 	const [loading, setLoading] = useState(false);
 
 	// test local db
-	useEffect(() => {
-	 testDatabase();
-	},[]);
+	//useEffect(() => {
+	//  testDatabase();
+	// },[]);
+
 	useFocusEffect(
 		useCallback(() => {
 			let active = true;
 			const getUser = async () => {
 				try {
 					const res = await authClient.getSession();
+					const token = await authClient.token()
+					console.log("token :" , token)
 					if (active) {
 						setUser(res.data?.user ?? null);
 					}

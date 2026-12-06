@@ -10,7 +10,7 @@ import {
 } from "react-native";
 import { authClient } from "@/lib/auth-client";
 import { useState } from "react";
-import { AppText } from "@/components/AppText";
+import { AppText } from "@/components/ui/AppText";
 import { useRouter } from "expo-router";
 
 export default function Signup() {

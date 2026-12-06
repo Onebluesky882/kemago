@@ -56,6 +56,7 @@ func NewAuthMiddleware(
 		)
 
 		if err != nil {
+
 			log.Println("JWT VALIDATION ERROR:", err)
 			return fiber.ErrUnauthorized
 		}

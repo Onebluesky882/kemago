@@ -2,9 +2,9 @@ import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
 import { authClient } from "@/lib/auth-client";
-import AuthRequiredModal from "@/components/auth-user/AuthRequiredModal";
-import { AppText } from "@/components/AppText";
+import { AppText } from "@/components/ui/AppText";
 import type { User } from "@/types/user-auth";
+import AuthRequiredModal from "@/features/auth/AuthRequiredModal";
 
 const index = () => {
 	const router = useRouter();

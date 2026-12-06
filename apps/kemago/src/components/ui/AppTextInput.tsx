@@ -15,11 +15,7 @@ const fontFamilies: Record<FontWeight, string> = {
 	thin: "SukhumvitThin",
 };
 
-export function AppTextInput({
-	weight = "text",
-	style,
-	...props
-}: AppTextInputProps) {
+export function AppTextInput({ weight = "text", style, ...props }: AppTextInputProps) {
 	return (
 		<TextInput
 			{...props}

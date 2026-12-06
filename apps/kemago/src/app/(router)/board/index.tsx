@@ -1,11 +1,11 @@
 import { createPost } from "@/features/post/api/post.api";
 import type { CreatePostInput } from "@/features/post/types/post.types";
 
-import { AppTextInput } from "@/components/AppTextInput";
+import { AppTextInput } from "@/components/ui/AppTextInput";
 
 import { useState } from "react";
-import { ActivityIndicator, Alert, Pressable, ScrollView,    TextInput, View } from "react-native";
-import { AppText } from "@/components/AppText";
+import { ActivityIndicator, Alert, Pressable, ScrollView, TextInput, View } from "react-native";
+import { AppText } from "@/components/ui/AppText";
 
 const Index = () => {
 	const [content, setContent] = useState("");
@@ -25,7 +25,7 @@ const Index = () => {
 				content: trimmedContent,
 			};
 
-			console.log("input " , input)
+			console.log("input ", input);
 
 			await createPost(input);
 
@@ -40,7 +40,6 @@ const Index = () => {
 
 	return (
 		<ScrollView>
-		 
 			{/* Header */}
 			<View className="flex-row items-center justify-between border-b border-neutral-200 px-5 py-4 dark:border-neutral-800">
 				<Pressable>
@@ -77,24 +76,20 @@ const Index = () => {
 			</View>
 
 			{/* Post Input */}
-		<View className="flex-1 px-5">
-
-	<AppTextInput
-		value={content}
-		onChangeText={setContent}
-		placeholder="What's happening with your workout?"
-		placeholderTextColor="#1D2227"
-		multiline
-		maxLength={2000}
-		textAlignVertical="top"
-		weight="text"
-		className="min-h-48 text-black"
-	/>
-	<AppText className="self-end text-xs text-black">
-		{content.length}/2000
-	</AppText>
-
-</View>
+			<View className="flex-1 px-5">
+				<AppTextInput
+					value={content}
+					onChangeText={setContent}
+					placeholder="What's happening with your workout?"
+					placeholderTextColor="#1D2227"
+					multiline
+					maxLength={2000}
+					textAlignVertical="top"
+					weight="text"
+					className="min-h-48 text-black"
+				/>
+				<AppText className="self-end text-xs text-black">{content.length}/2000</AppText>
+			</View>
 
 			{/* Post Options */}
 			<View className="border-t border-neutral-200 px-5 py-5 dark:border-neutral-800">
@@ -114,7 +109,6 @@ const Index = () => {
 					</Pressable>
 				</View>
 			</View>
-		 
 		</ScrollView>
 	);
 };

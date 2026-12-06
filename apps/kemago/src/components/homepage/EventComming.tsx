@@ -1,5 +1,5 @@
 import { View, Pressable } from "react-native";
-import { AppText } from "../AppText";
+import { AppText } from "../ui/AppText";
 import { FlashList } from "@shopify/flash-list";
 
 type EventProps = {

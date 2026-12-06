@@ -1,8 +1,8 @@
 import { router } from "expo-router";
 import { Modal, Pressable, View, StyleSheet } from "react-native";
-import { AppText } from "../AppText";
 import type LottieView from "lottie-react-native";
 import { useRef } from "react";
+import { AppText } from "@/components/ui/AppText";
 type AuthRequiredModalProps = {
 	visible: boolean;
 	onClose: () => void;

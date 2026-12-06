@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { locationService } from "@/services/location.service";
+import { locationService } from "@/local-db/location.service";
 import { Address } from "@/types/address";
 
 export const useLocation = () => {
