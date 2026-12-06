@@ -12,3 +12,4 @@ apps/backend/auth/.env
 apps/backend/go-api/.env
 apps/backend/go-api/main
 apps/kemago/.env
+apps/backend/go-api/main
