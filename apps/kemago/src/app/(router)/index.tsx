@@ -1,4 +1,4 @@
-import { View, ScrollView, Pressable, Image } from "react-native";
+import { View, ScrollView, Pressable, Image, Modal } from "react-native";
 
 import { AppText } from "@/components/ui/AppText";
 import { activities, categories, events, users } from "@/mock/homepage";
@@ -11,14 +11,17 @@ import Activities from "@/components/homepage/Activities";
 import { useCallback, useEffect, useState } from "react";
 import LocationModal from "@/components/location/LocationModal";
 import { authClient } from "@/lib/auth-client";
-import { useFocusEffect } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
 import { testDatabase } from "@/local-db/db/test";
 import type { User } from "better-auth/types";
+import { Ionicons } from "@expo/vector-icons";
+import CameraPreview from "@/features/camera/components/CameraPreview";
+import CameraScreen from "@/features/camera/screen/CameraScreen";
 export default function HomeScreen() {
 	const [openLocationModal, setopenLocationModal] = useState(false);
 	const [user, setUser] = useState<User | null>(null);
 	const [loading, setLoading] = useState(false);
-
+	const router = useRouter();
 	// test local db
 	//useEffect(() => {
 	//  testDatabase();
@@ -30,8 +33,6 @@ export default function HomeScreen() {
 			const getUser = async () => {
 				try {
 					const res = await authClient.getSession();
-					const token = await authClient.token()
-					console.log("token :" , token)
 					if (active) {
 						setUser(res.data?.user ?? null);
 					}
@@ -72,6 +73,8 @@ export default function HomeScreen() {
 					country={""}
 					onPress={() => setopenLocationModal(true)}
 				/>
+				{/* upload story  */}
+				<CameraScreen />
 
 				{/* reels nerby */}
 				<ReelsNerby users={users} />
