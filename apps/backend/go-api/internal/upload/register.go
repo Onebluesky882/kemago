@@ -12,9 +12,8 @@ func Register(
 	db *bun.DB,
 	r2 *storage.R2Service,
 ) {
-	println("[UPLOAD] Register started")
 	repo := NewRepository(db)
-	service := NewService(repo, r2)
+	service := NewService(repo, r2) // Replace with actual public URL
 	handler := NewHandler(service)
 	RegisterRoutes(router, handler)
 }

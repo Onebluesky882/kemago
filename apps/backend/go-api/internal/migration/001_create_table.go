@@ -2,9 +2,9 @@ package migration
 
 import (
 	"context"
+	"go-api/internal/file"
 	"go-api/internal/group"
 	"go-api/internal/post"
-	"go-api/internal/upload"
 
 	"github.com/uptrace/bun"
 )
@@ -12,7 +12,7 @@ import (
 func CreateTables(ctx context.Context, tx *bun.Tx) error {
 	// File
 	if _, err := tx.NewCreateTable().
-		Model((*upload.File)(nil)).
+		Model((*file.File)(nil)).
 		IfNotExists().
 		Exec(ctx); err != nil {
 		return err

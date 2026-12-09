@@ -21,6 +21,10 @@ var migrations = []Migration{
 		Version: "002",
 		Up:      CreateCategories,
 	},
+	{
+		Version: "003",
+		Up:      UpdateFileColumns,
+	},
 }
 
 func Run(ctx context.Context, db *bun.DB) error {

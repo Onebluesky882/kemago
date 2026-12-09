@@ -3,15 +3,16 @@ package upload
 import (
 	"context"
 	"fmt"
+	"go-api/internal/file"
 
 	"github.com/google/uuid"
 	"github.com/uptrace/bun"
 )
 
 type Repository interface {
-	Create(ctx context.Context, file *File) error
-	FindByUser(ctx context.Context, userID string) ([]File, error)
-	UpdateStatus(ctx context.Context, fileID uuid.UUID, userID string, status string) error
+	Create(ctx context.Context, file *file.File) error
+	FindByID(ctx context.Context, fileID uuid.UUID) (*file.File, error)
+	UpdateStatus(ctx context.Context, fileID uuid.UUID, userID string, status string, publicURL string) error
 }
 
 type fileRepository struct {
@@ -24,31 +25,19 @@ func NewRepository(db *bun.DB) Repository {
 	}
 }
 
-func (r *fileRepository) Create(ctx context.Context, file *File) error {
+func (r *fileRepository) Create(ctx context.Context, file *file.File) error {
 	_, err := r.db.NewInsert().
 		Model(file).
 		Exec(ctx)
 	return err
 }
 
-func (r *fileRepository) FindByUser(ctx context.Context, userID string) ([]File, error) {
-	file := make([]File, 0)
-
-	err := r.db.NewSelect().
-		Model(&file).
-		Where("user_id = ?", userID).
-		Scan(ctx)
-	if err != nil {
-		return nil, err
-	}
-	return file, nil
-}
-
-func (r *fileRepository) UpdateStatus(ctx context.Context, fileID uuid.UUID, userID string, status string) error {
+func (r *fileRepository) UpdateStatus(ctx context.Context, fileID uuid.UUID, userID string, status string, publicURL string) error {
 
 	result, err := r.db.NewUpdate().
-		Model((*File)(nil)).
+		Model((*file.File)(nil)).
 		Set("status = ?", status).
+		Set("public_url = ?", publicURL).
 		Where("id = ?", fileID).
 		Where("user_id = ?", userID).
 		Exec(ctx)
@@ -66,4 +55,16 @@ func (r *fileRepository) UpdateStatus(ctx context.Context, fileID uuid.UUID, use
 	}
 
 	return nil
+}
+
+func (r *fileRepository) FindByID(ctx context.Context, fileID uuid.UUID) (*file.File, error) {
+	file := new(file.File)
+	err := r.db.NewSelect().
+		Model(file).
+		Where("id = ?", fileID).
+		Scan(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return file, nil
 }

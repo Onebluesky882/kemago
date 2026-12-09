@@ -2,8 +2,12 @@ package upload
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"go-api/internal/file"
 	"go-api/internal/storage"
+	"os"
+	"strings"
 	"time"
 
 	"github.com/google/uuid"
@@ -59,7 +63,7 @@ func (u *uploadService) CreatePresignedUpload(ctx context.Context, userID string
 	}
 
 	// 4. Create file metadata
-	file := &File{
+	file := &file.File{
 		ID:          id,
 		UserID:      userID,
 		FileKey:     fileKey,
@@ -84,7 +88,28 @@ func (u *uploadService) CreatePresignedUpload(ctx context.Context, userID string
 }
 
 func (u *uploadService) CompleteUpload(ctx context.Context, userID string, fileID uuid.UUID) error {
-	err := u.repo.UpdateStatus(ctx, fileID, userID, "success")
+	file, err := u.repo.FindByID(ctx, fileID)
+
+	if err != nil {
+		return err
+	}
+	publicURL := strings.TrimSpace(os.Getenv("PUBLIC_URL"))
+
+	if publicURL == "" {
+		return errors.New("PUBLIC_URL is not configured")
+	}
+
+	publicURL = strings.TrimRight(publicURL, "/") + "/" +
+
+		strings.TrimLeft(file.FileKey, "/")
+
+	err = u.repo.UpdateStatus(
+		ctx,
+		fileID,
+		userID,
+		"success",
+		publicURL,
+	)
 
 	if err != nil {
 		return err

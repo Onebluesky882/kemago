@@ -1,4 +1,4 @@
-package upload
+package file
 
 import (
 	"time"
@@ -18,6 +18,7 @@ type File struct {
 	MediaType   string    `bun:"media_type,notnull"`
 	Size        int64     `bun:"size,notnull"`
 	Status      string    `bun:"status,notnull"`
+	PublicURL   string    `bun:"public_url,notnull"`
 	CreatedAt   time.Time `bun:"created_at,nullzero,default:current_timestamp"`
 	UpdatedAt   time.Time `bun:"updated_at,nullzero,default:current_timestamp"`
 }

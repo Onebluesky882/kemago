@@ -22,3 +22,4 @@ apps/backend/chat-server/tmp/main
 apps/backend/chat-server/tmp/*
 apps/backend/chat-server/.env
 
+apps/backend/go-api/tmp/build-errors.log
