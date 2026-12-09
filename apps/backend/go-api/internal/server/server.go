@@ -9,9 +9,8 @@ import (
 
 	"go-api/internal/database"
 	"go-api/internal/middleware"
-	"go-api/internal/post"
+	"go-api/internal/migration"
 	"go-api/internal/storage"
-	"go-api/internal/upload"
 )
 
 type FiberServer struct {
@@ -25,14 +24,9 @@ func New() *FiberServer {
 
 	ctx := context.Background()
 
-	// Initialize Post Table
-	if err := post.CreatePostTable(ctx, db.DB()); err != nil {
-		log.Fatal(err)
-	}
-
-	// Initialize File Table
-	if err := upload.CreateFileTable(ctx, db.DB()); err != nil {
-		log.Fatal(err)
+	// Initialize Tables
+	if err := migration.Run(ctx, db.DB()); err != nil {
+		log.Fatal("Migration failed:", err)
 	}
 
 	// Inspect Database
