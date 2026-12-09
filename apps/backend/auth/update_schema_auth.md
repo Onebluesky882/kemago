@@ -1,0 +1,1 @@
+pnpm dlx auth@latest generate

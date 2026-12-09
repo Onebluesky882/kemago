@@ -1,53 +1,21 @@
-# macOS
-.DS_Store
-.AppleDouble
-.LSOverride
-
-# Claude Code (personal overrides)
-.claude/settings.local.json
-
-# Editor
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# Logs
-*.log
-
-# Environment
-.env
-.env.local
-.env.production
-.env.development
-
-# Build artifacts (see AGENT_RULES.md Build Artifact Rules)
-node_modules/
-dist/
-build/
-.next/
-target/
-vendor/
-__pycache__/
-.venv/
-
-# Turbo
-.turbo/
-
-# pnpm
-pnpm-lock.yaml
-
-# Cloudflare / Wrangler
-.wrangler/
-.open-next/
-.dev.vars
-
-# Vercel / Next.js
-.vercel/
-*.tsbuildinfo
-next-env.d.ts
-
-# Test coverage
-coverage/
-apps/.DS_Store
+apps/kemago/node_modules/*
+apps/kemago/.DS_Store
 apps/kemago/.expo/*
+apps/kemago/ios/*
+apps/backend/auth/node_modules/*
+apps/backend/auth/.env
+apps/backend/go/.env
+apps/kemago/android/*
+apps/kemago/android/*
+apps/kemago/android/*
+apps/backend/auth/.env
+apps/backend/go-api/.env
+apps/backend/go-api/main
+apps/kemago/.env
+apps/backend/go-api/main
+
+apps/backend/.DS_Store
+apps/backend/chat-server/.env
+apps/backend/chat-server/tmp/build-errors.log
+apps/backend/chat-server/tmp/main
+apps/backend/go-api/main
