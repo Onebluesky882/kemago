@@ -9,7 +9,7 @@ import (
 
 type Post struct {
 	bun.BaseModel `bun:"table:posts,alias:p"`
-	ID            uuid.UUID `bun:"id,pk,type:uuid,default:gen_random_uuid()"`
+	ID            uuid.UUID `bun:"id,pk,type:uuid"`
 	UserID        string    `bun:"user_id,notnull"`
 	Content       *string   `bun:"content"`
 	CreatedAt     time.Time `bun:"created_at,nullzero,default:current_timestamp"`

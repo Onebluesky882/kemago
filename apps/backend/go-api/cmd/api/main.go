@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"go-api/internal/middleware"
 	"go-api/internal/server"
+	"go-api/internal/storage"
 	"log"
 	"os"
 	"os/signal"
@@ -41,17 +42,36 @@ func gracefulShutdown(fiberServer *server.FiberServer, done chan bool) {
 }
 
 func main() {
-
+	ctx := context.Background()
 	server := server.New()
 
-	authMiddleware, _ := middleware.NewAuthMiddleware(
+	// Initialize R2 Config
+	r2Config := storage.LoadConfig()
+
+	// Initialize R2 Client
+	r2Client, err := storage.NewClient(ctx, r2Config)
+	if err != nil {
+		log.Fatalf("Failed to create R2 client: %v", err)
+	}
+
+	// Initialize R2 Service
+	r2Service := storage.NewR2Service(
+		r2Client,
+		r2Config.Bucket,
+	)
+
+	authMiddleware, err := middleware.NewAuthMiddleware(
 		context.Background(),
 		os.Getenv("AUTH_JWKS_URL"),
 		os.Getenv("AUTH_ISSUER"),
 		os.Getenv("AUTH_AUDIENCE"),
 	)
+	if err != nil {
+		log.Fatalf("Failed to initialize auth middleware: %v", err)
 
-	server.RegisterFiberRoutes(authMiddleware)
+	}
+	// Register Routes
+	server.RegisterFiberRoutes(authMiddleware, r2Service)
 
 	// Create a done channel to signal when the shutdown is complete
 	done := make(chan bool, 1)

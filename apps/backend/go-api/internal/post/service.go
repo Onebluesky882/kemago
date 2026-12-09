@@ -2,7 +2,6 @@ package post
 
 import (
 	"context"
-	"time"
 
 	"github.com/google/uuid"
 )
@@ -27,11 +26,9 @@ func (u *postService) CreatePost(ctx context.Context, userID string, content *st
 		return nil, err
 	}
 	post := &Post{
-		ID:        id,
-		UserID:    userID,
-		Content:   content,
-		CreatedAt: time.Now(),
-		UpdatedAt: time.Now(),
+		ID:      id,
+		UserID:  userID,
+		Content: content,
 	}
 
 	err = u.repo.Create(ctx, post)

@@ -10,6 +10,8 @@ import (
 	"go-api/internal/database"
 	"go-api/internal/middleware"
 	"go-api/internal/post"
+	"go-api/internal/storage"
+	"go-api/internal/upload"
 )
 
 type FiberServer struct {
@@ -25,6 +27,11 @@ func New() *FiberServer {
 
 	// Initialize Post Table
 	if err := post.CreatePostTable(ctx, db.DB()); err != nil {
+		log.Fatal(err)
+	}
+
+	// Initialize File Table
+	if err := upload.CreateFileTable(ctx, db.DB()); err != nil {
 		log.Fatal(err)
 	}
 
@@ -53,8 +60,19 @@ func New() *FiberServer {
 		log.Fatal("Failed to initialize auth middleware:", err)
 	}
 
+	// Initialize R2 Bucket
+	r2Config := storage.LoadConfig()
+	r2Client, err := storage.NewClient(ctx, r2Config)
+	if err != nil {
+		log.Fatal("Failed to initialize R2:", err)
+	}
+
+	r2Service := storage.NewR2Service(
+		r2Client, r2Config.Bucket,
+	)
+
 	// Register Middleware and Routes
-	server.RegisterFiberRoutes(authMiddleware)
+	server.RegisterFiberRoutes(authMiddleware, r2Service)
 
 	return server
 }

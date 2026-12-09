@@ -33,6 +33,11 @@ export default function HomeScreen() {
 			const getUser = async () => {
 				try {
 					const res = await authClient.getSession();
+					const token = await authClient.token();
+
+					console.log(token);
+					console.log("G0_API_URL", process.env.EXPO_PUBLIC_API_URL);
+					
 					if (active) {
 						setUser(res.data?.user ?? null);
 					}
