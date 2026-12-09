@@ -14,3 +14,8 @@ apps/backend/go-api/main
 apps/kemago/.env
 apps/backend/go-api/main
 
+apps/backend/.DS_Store
+apps/backend/chat-server/.env
+apps/backend/chat-server/tmp/build-errors.log
+apps/backend/chat-server/tmp/main
+apps/backend/go-api/main
