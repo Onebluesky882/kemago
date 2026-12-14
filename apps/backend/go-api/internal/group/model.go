@@ -10,13 +10,14 @@ import (
 type Group struct {
 	bun.BaseModel `bun:"table:groups,alias:g"`
 
-	ID          uuid.UUID `bun:"id,pk,type:uuid"`
-	Name        string    `bun:"name,notnull"`
-	Slug        string    `bun:"slug,unique,notnull"`
-	Description *string   `bun:"description"`
+	ID           uuid.UUID `bun:"id,pk,type:uuid"`
+	Name         string    `bun:"name,notnull"`
+	GroupAddress string    `bun:"group_address,notnull,unique"`
 
-	CategoryID *uuid.UUID `bun:"category_id,type:uuid"`
-	OwnerID    string     `bun:"owner_id,type:uuid,notnull"`
+	Description *string `bun:"description"`
+
+	CategoryID *uuid.UUID `bun:"category_id,type:uuid,,notnull"`
+	OwnerID    string     `bun:"owner_id,notnull"`
 
 	CoverImageID *uuid.UUID `bun:"cover_image_id,type:uuid"`
 
@@ -24,27 +25,12 @@ type Group struct {
 	JoinPolicy string `bun:"join_policy,notnull,default:'open'"`
 	Status     string `bun:"status,notnull,default:'active'"`
 
-	MaxMembers  int `bun:"max_members,notnull,default:100"`
-	MemberCount int `bun:"member_count,notnull,default:0"`
+	MaxMembers  *int `bun:"max_members"`
+	MemberCount int  `bun:"member_count,notnull,default:0"`
 
 	CreatedAt time.Time  `bun:"created_at,nullzero,notnull,default:current_timestamp"`
 	UpdatedAt time.Time  `bun:"updated_at,nullzero,notnull,default:current_timestamp"`
 	DeletedAt *time.Time `bun:"deleted_at,soft_delete"`
-}
-
-type GroupMember struct {
-	bun.BaseModel `bun:"table:group_members,alias:gm"`
-
-	ID      uuid.UUID `bun:"id,pk,type:uuid"`
-	GroupID uuid.UUID `bun:"group_id,notnull,type:uuid"`
-	UserID  string    `bun:"user_id,notnull"`
-
-	Position string `bun:"position,notnull,default:'member'"`
-	Status   string `bun:"status,notnull,default:'active'"`
-
-	JoinedAt  *time.Time `bun:"joined_at"`
-	CreatedAt time.Time  `bun:"created_at,nullzero,notnull,default:current_timestamp"`
-	UpdatedAt time.Time  `bun:"updated_at,nullzero,notnull,default:current_timestamp"`
 }
 
 // type GroupMemberPoint struct {

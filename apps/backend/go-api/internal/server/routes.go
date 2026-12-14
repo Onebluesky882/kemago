@@ -1,6 +1,7 @@
 package server
 
 import (
+	"go-api/internal/group"
 	"go-api/internal/post"
 	"go-api/internal/storage"
 	"go-api/internal/upload"
@@ -61,6 +62,9 @@ func RegisterRoutes(
 
 	// upload domain
 	upload.Register(protected.Group("/upload"), s.db.DB(), r2)
+
+	// group domain
+	group.Register(protected, s.db.DB())
 
 	// list api
 	for _, routes := range s.App.Stack() {
