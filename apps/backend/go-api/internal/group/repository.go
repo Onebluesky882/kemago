@@ -2,6 +2,7 @@ package group
 
 import (
 	"context"
+	"go-api/internal/utils"
 
 	"github.com/google/uuid"
 	"github.com/uptrace/bun"
@@ -9,17 +10,12 @@ import (
 
 type Repository interface {
 	Create(ctx context.Context, group *Group) error
-	FindByID(ctx context.Context, groupID uuid.UUID) (*Group, error)
 	Update(ctx context.Context, group *Group) error
 	Delete(ctx context.Context, groupID uuid.UUID) error
-	FindGroupByGroupAddress(ctx context.Context, groupAddress string) ([]*Group, error)
+	FindGroupByGroupAddress(ctx context.Context, groupAddress string) (*Group, error)
 }
 
 type groupRepository struct {
-	db *bun.DB
-}
-
-type groupMemberRepository struct {
 	db *bun.DB
 }
 
@@ -39,9 +35,11 @@ func (r *groupRepository) Create(ctx context.Context, group *Group) error {
 		if err != nil {
 			return err
 		}
+
 		// Create Owner
+
 		owner := &GroupMember{
-			ID:       uuid.New(),
+			ID:       utils.NewUUID(),
 			GroupID:  group.ID,
 			UserID:   group.OwnerID,
 			Position: "owner",
@@ -56,19 +54,6 @@ func (r *groupRepository) Create(ctx context.Context, group *Group) error {
 		return nil
 	})
 
-}
-func (r *groupRepository) FindByID(ctx context.Context, groupID uuid.UUID) (*Group, error) {
-	group := new(Group)
-	err := r.db.NewSelect().
-		Model(group).
-		Where("id = ?", groupID).
-		Scan(ctx)
-
-	if err != nil {
-		return nil, err
-	}
-
-	return group, nil
 }
 
 func (r *groupRepository) Update(ctx context.Context, group *Group) error {
@@ -87,15 +72,15 @@ func (r *groupRepository) Delete(ctx context.Context, groupID uuid.UUID) error {
 	return err
 }
 
-func (r *groupRepository) FindGroupByGroupAddress(ctx context.Context, groupAddress string) ([]*Group, error) {
-	members := []*Group{}
+func (r *groupRepository) FindGroupByGroupAddress(ctx context.Context, groupAddress string) (*Group, error) {
+	group := &Group{}
 	err := r.db.NewSelect().
-		Model(&members).
+		Model(group).
 		Where("group_address = ?", groupAddress).
 		Scan(ctx)
 	if err != nil {
 		return nil, err
 	}
 
-	return members, nil
+	return group, nil
 }

@@ -9,7 +9,6 @@ import (
 
 type Service interface {
 	CreateGroup(ctx context.Context, group *Group) error
-	GetGroupByID(ctx context.Context, groupID uuid.UUID) (*Group, error)
 	UpdateGroup(ctx context.Context, group *Group) error
 	DeleteGroup(ctx context.Context, groupID uuid.UUID) error
 	FindGroupByGroupAddress(ctx context.Context, groupAddress string) (*Group, error)
@@ -42,10 +41,6 @@ func (s *groupService) CreateGroup(ctx context.Context, group *Group) error {
 		return dberror.MapUniqueViolation(err, "groups_group_address_key", ErrGroupAlreadyExists)
 	}
 	return nil
-}
-
-func (s *groupService) GetGroupByID(ctx context.Context, groupID uuid.UUID) (*Group, error) {
-	return s.repo.FindByID(ctx, groupID)
 }
 
 func (s *groupService) UpdateGroup(ctx context.Context, group *Group) error {

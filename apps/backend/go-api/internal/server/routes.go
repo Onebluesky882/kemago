@@ -2,6 +2,7 @@ package server
 
 import (
 	"go-api/internal/group"
+	"go-api/internal/group/member"
 	"go-api/internal/post"
 	"go-api/internal/storage"
 	"go-api/internal/upload"
@@ -66,11 +67,13 @@ func RegisterRoutes(
 	// group domain
 	group.Register(protected, s.db.DB())
 
+	// group member domain
+	member.Register(protected, s.db.DB())
+
 	// list api
 	for _, routes := range s.App.Stack() {
 		for _, route := range routes {
 			log.Printf("%s %s", route.Method, route.Path)
 		}
 	}
-
 }

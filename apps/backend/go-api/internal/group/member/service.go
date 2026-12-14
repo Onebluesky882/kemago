@@ -10,7 +10,11 @@ import (
 type Service interface {
 	JoinGroup(ctx context.Context, member *group.GroupMember) error
 	LeaveGroup(ctx context.Context, groupID uuid.UUID, userID string) error
-	FindGroupsByUserID(ctx context.Context, userID string) ([]*group.GroupMember, error)
+	FindMyGroups(ctx context.Context, userID string) ([]*group.GroupMember, error)
+	// PendingMember(ctx context.Context, groupID uuid.UUID, userID []string) error
+	// AcceptMember(ctx context.Context, groupID uuid.UUID, userID []string) error
+	// RejectMember(ctx context.Context, groupID uuid.UUID, userID []string) error
+
 }
 
 type groupMemberService struct {
@@ -29,10 +33,15 @@ func (s *groupMemberService) JoinGroup(ctx context.Context, member *group.GroupM
 	return s.repo.JoinGroup(ctx, member)
 }
 
+func (s *groupMemberService) PendingMember(ctx context.Context, groupID uuid.UUID, userID string) error {
+	// Implementation for pending member logic
+	return nil
+}
+
 func (s *groupMemberService) LeaveGroup(ctx context.Context, groupID uuid.UUID, userID string) error {
 	return s.repo.LeaveGroup(ctx, groupID, userID)
 }
 
-func (s *groupMemberService) FindGroupsByUserID(ctx context.Context, userID string) ([]*group.GroupMember, error) {
-	return s.repo.FindGroupsByUserID(ctx, userID)
+func (s *groupMemberService) FindMyGroups(ctx context.Context, userID string) ([]*group.GroupMember, error) {
+	return s.repo.FindMyGroups(ctx, userID)
 }

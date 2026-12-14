@@ -1,8 +1,9 @@
 package upload
 
 import (
+	"go-api/internal/utils"
+
 	"github.com/gofiber/fiber/v3"
-	"github.com/google/uuid"
 )
 
 type Handler interface {
@@ -62,7 +63,7 @@ func (h *handlerUpload) HandlerCompleteUpload(c fiber.Ctx) error {
 
 	userID := c.Locals("userID").(string)
 
-	fileID, err := uuid.Parse(c.Params("fileID"))
+	fileID, err := utils.ParseUUID(c.Params("fileID"))
 	if err != nil {
 		return fiber.NewError(fiber.StatusBadRequest, "Invalid file ID")
 	}

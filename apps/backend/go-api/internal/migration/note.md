@@ -11,7 +11,7 @@ ORDER BY version ASC;
 # clear history migrations : 
 
 ```sql 
-TRUNCATE TABLE schema_migrations;  
+TRUNCATE TABLE schema_migrations  
  
 
 func UpdateCategories(ctx context.Context, tx *bun.Tx) error {

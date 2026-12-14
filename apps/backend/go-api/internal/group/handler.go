@@ -3,9 +3,8 @@ package group
 import (
 	"errors"
 
-	"github.com/google/uuid"
-
 	apperror "go-api/internal/appHandleError"
+	"go-api/internal/utils"
 	appValidator "go-api/internal/validator"
 
 	"github.com/gofiber/fiber/v3"
@@ -13,6 +12,7 @@ import (
 
 type Handler interface {
 	HandleCreateGroup(c fiber.Ctx) error
+	HandleFindGroupByGroupAddress(c fiber.Ctx) error
 }
 
 type handlerGroup struct {
@@ -49,7 +49,7 @@ func (h *handlerGroup) HandleCreateGroup(c fiber.Ctx) error {
 	}
 
 	// 4. Parse Category UUID
-	categoryID, err := uuid.Parse(body.CategoryID)
+	categoryID, err := utils.ParseUUID(body.CategoryID)
 	if err != nil {
 		return fiber.NewError(fiber.StatusBadRequest, "invalid category_id")
 	}
@@ -85,4 +85,26 @@ func (h *handlerGroup) HandleCreateGroup(c fiber.Ctx) error {
 	}
 
 	return c.Status(fiber.StatusCreated).JSON(group)
+}
+
+func (h *handlerGroup) HandleFindGroupByGroupAddress(c fiber.Ctx) error {
+	ctx := c.Context()
+
+	groupAddress := c.Params("address")
+	if groupAddress == "" {
+		return fiber.NewError(fiber.StatusBadRequest, "group address is required")
+	}
+
+	group, err := h.service.FindGroupByGroupAddress(ctx, groupAddress)
+	if err != nil {
+		var appErr *apperror.AppError
+		if errors.As(err, &appErr) {
+			return c.Status(appErr.StatusCode).JSON(
+				apperror.Response(appErr),
+			)
+		}
+		return err
+	}
+
+	return c.Status(fiber.StatusOK).JSON(group)
 }

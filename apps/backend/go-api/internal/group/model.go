@@ -40,11 +40,11 @@ type GroupMember struct {
 	bun.BaseModel `bun:"table:group_members,alias:gm"`
 
 	ID      uuid.UUID `bun:"id,pk,type:uuid"`
-	GroupID uuid.UUID `bun:"group_id,notnull,type:uuid"`
+	GroupID uuid.UUID `bun:"group_id,notnull,type:uuid" json:"group_id"`
 	UserID  string    `bun:"user_id,notnull"`
 
-	Position string `bun:"position,notnull,default:'member'"`
-	Status   string `bun:"status,notnull,default:'pending'"`
+	Position string `bun:"position,notnull,default:'member'" json:"position"`
+	Status   string `bun:"status,notnull,default:'pending'" json:"status"`
 
 	ActionBy *string `bun:"action_by"`
 	Reason   *string `bun:"reason"`
