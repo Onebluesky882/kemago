@@ -5,7 +5,6 @@ import (
 	"go-api/internal/category"
 	"go-api/internal/file"
 	"go-api/internal/group"
-	"go-api/internal/group/member"
 	"go-api/internal/post"
 
 	"github.com/uptrace/bun"
@@ -39,7 +38,7 @@ func CreateTables(ctx context.Context, tx *bun.Tx) error {
 
 	// Group Member
 	if _, err := tx.NewCreateTable().
-		Model((*member.GroupMember)(nil)).
+		Model((*group.GroupMember)(nil)).
 		IfNotExists().
 		Exec(ctx); err != nil {
 		return err

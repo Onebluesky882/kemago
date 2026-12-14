@@ -30,12 +30,33 @@ func NewRepository(db *bun.DB) Repository {
 }
 
 func (r *groupRepository) Create(ctx context.Context, group *Group) error {
-	_, err := r.db.NewInsert().
-		Model(group).
-		Exec(ctx)
-	return err
-}
 
+	return r.db.RunInTx(ctx, nil, func(ctx context.Context, tx bun.Tx) error {
+		// Create Group
+		_, err := tx.NewInsert().
+			Model(group).
+			Exec(ctx)
+		if err != nil {
+			return err
+		}
+		// Create Owner
+		owner := &GroupMember{
+			ID:       uuid.New(),
+			GroupID:  group.ID,
+			UserID:   group.OwnerID,
+			Position: "owner",
+			Status:   "active",
+		}
+		_, err = tx.NewInsert().
+			Model(owner).
+			Exec(ctx)
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+
+}
 func (r *groupRepository) FindByID(ctx context.Context, groupID uuid.UUID) (*Group, error) {
 	group := new(Group)
 	err := r.db.NewSelect().

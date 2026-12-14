@@ -23,3 +23,6 @@ apps/backend/chat-server/tmp/*
 apps/backend/chat-server/.env
 
 apps/backend/go-api/tmp/build-errors.log
+apps/kemago/.env
+apps/backend/go-api/main
+apps/backend/go-api/tmp/build-errors.log

@@ -16,7 +16,7 @@ type Group struct {
 
 	Description *string `bun:"description"`
 
-	CategoryID *uuid.UUID `bun:"category_id,type:uuid,,notnull"`
+	CategoryID *uuid.UUID `bun:"category_id,type:uuid"`
 	OwnerID    string     `bun:"owner_id,notnull"`
 
 	CoverImageID *uuid.UUID `bun:"cover_image_id,type:uuid"`
@@ -31,6 +31,30 @@ type Group struct {
 	CreatedAt time.Time  `bun:"created_at,nullzero,notnull,default:current_timestamp"`
 	UpdatedAt time.Time  `bun:"updated_at,nullzero,notnull,default:current_timestamp"`
 	DeletedAt *time.Time `bun:"deleted_at,soft_delete"`
+
+	//relationships
+	Members []*GroupMember `bun:"rel:has-many,join:id=group_id"`
+}
+
+type GroupMember struct {
+	bun.BaseModel `bun:"table:group_members,alias:gm"`
+
+	ID      uuid.UUID `bun:"id,pk,type:uuid"`
+	GroupID uuid.UUID `bun:"group_id,notnull,type:uuid"`
+	UserID  string    `bun:"user_id,notnull"`
+
+	Position string `bun:"position,notnull,default:'member'"`
+	Status   string `bun:"status,notnull,default:'pending'"`
+
+	ActionBy *string `bun:"action_by"`
+	Reason   *string `bun:"reason"`
+
+	JoinedAt  *time.Time `bun:"joined_at"`
+	CreatedAt time.Time  `bun:"created_at,nullzero,notnull,default:current_timestamp"`
+	UpdatedAt time.Time  `bun:"updated_at,nullzero,notnull,default:current_timestamp"`
+
+	// relationships
+	Group *Group `bun:"rel:belongs-to,join:group_id=id"`
 }
 
 // type GroupMemberPoint struct {
