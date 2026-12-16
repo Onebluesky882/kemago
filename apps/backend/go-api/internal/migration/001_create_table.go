@@ -2,52 +2,42 @@ package migration
 
 import (
 	"context"
+
 	"go-api/internal/category"
+	"go-api/internal/content"
 	"go-api/internal/file"
-	"go-api/internal/group"
-	"go-api/internal/post"
+	"go-api/internal/models"
 
 	"github.com/uptrace/bun"
 )
 
 func CreateTables(ctx context.Context, tx *bun.Tx) error {
-	// File
-	if _, err := tx.NewCreateTable().
-		Model((*file.File)(nil)).
-		IfNotExists().
-		Exec(ctx); err != nil {
-		return err
+
+	models := []any{
+		// Base
+		(*category.Category)(nil),
+		(*file.File)(nil),
+
+		// Group
+		(*models.Group)(nil),
+		(*models.GroupMember)(nil),
+
+		// Content
+		(*content.Post)(nil),
+		(*content.Image)(nil),
+		(*content.Video)(nil),
+		(*content.Comment)(nil),
+		(*content.Reaction)(nil),
+		(*content.Story)(nil),
 	}
 
-	// Post
-	if _, err := tx.NewCreateTable().
-		Model((*post.Post)(nil)).
-		IfNotExists().
-		Exec(ctx); err != nil {
-		return err
-	}
-
-	// Group
-	if _, err := tx.NewCreateTable().
-		Model((*group.Group)(nil)).
-		IfNotExists().
-		Exec(ctx); err != nil {
-		return err
-
-	}
-
-	// Group Member
-	if _, err := tx.NewCreateTable().
-		Model((*group.GroupMember)(nil)).
-		IfNotExists().
-		Exec(ctx); err != nil {
-		return err
-	}
-	if _, err := tx.NewCreateTable().
-		Model((*category.Category)(nil)).
-		IfNotExists().
-		Exec(ctx); err != nil {
-		return err
+	for _, model := range models {
+		if _, err := tx.NewCreateTable().
+			Model(model).
+			IfNotExists().
+			Exec(ctx); err != nil {
+			return err
+		}
 	}
 
 	return nil

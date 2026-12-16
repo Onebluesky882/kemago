@@ -7,7 +7,6 @@ import (
 
 func Register(router fiber.Router, db *bun.DB) {
 	repo := NewRepository(db)
-
 	service := NewService(repo)
 	handler := NewHandler(service)
 

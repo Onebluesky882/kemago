@@ -4,6 +4,7 @@ import (
 	"errors"
 
 	apperror "go-api/internal/appHandleError"
+	"go-api/internal/models"
 	"go-api/internal/utils"
 	appValidator "go-api/internal/validator"
 
@@ -61,7 +62,7 @@ func (h *handlerGroup) HandleCreateGroup(c fiber.Ctx) error {
 	}
 
 	// 6. Create Group Model
-	group := &Group{
+	group := &models.Group{
 		Name:         body.Name,
 		GroupAddress: NormalizeGroupAddress(body.GroupAddress),
 		Description:  body.Description,

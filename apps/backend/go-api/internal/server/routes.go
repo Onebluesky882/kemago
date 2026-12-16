@@ -1,9 +1,9 @@
 package server
 
 import (
+	"go-api/internal/content/post"
 	"go-api/internal/group"
-	"go-api/internal/group/member"
-	"go-api/internal/post"
+	"go-api/internal/member"
 	"go-api/internal/storage"
 	"go-api/internal/upload"
 	"log"

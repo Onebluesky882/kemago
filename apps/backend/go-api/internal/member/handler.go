@@ -1,7 +1,7 @@
 package member
 
 import (
-	"go-api/internal/group"
+	"go-api/internal/models"
 
 	"github.com/gofiber/fiber/v3"
 )
@@ -26,7 +26,7 @@ func NewHandler(service Service) Handler {
 }
 
 func (h *groupMemberHandler) JoinGroup(c fiber.Ctx) error {
-	var body group.GroupMember
+	var body models.GroupMember
 	if err := c.Bind().Body(&body); err != nil {
 		return fiber.NewError(fiber.StatusBadRequest, err.Error())
 	}
