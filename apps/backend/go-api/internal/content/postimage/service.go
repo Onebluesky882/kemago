@@ -2,10 +2,13 @@ package postimage
 
 import (
 	"context"
+	"database/sql"
+	"errors"
 	apperror "go-api/internal/appHandleError"
 	"go-api/internal/content/post"
 	"go-api/internal/models"
 	"go-api/internal/upload"
+	"go-api/internal/utils"
 
 	"github.com/google/uuid"
 )
@@ -43,36 +46,38 @@ func NewService(repo Repository, upload upload.Service, post post.Service) Servi
 		post:   post,
 	}
 }
+
 func (u *postImageService) Create(
+
 	ctx context.Context,
+
 	userID string,
+
 	postID uuid.UUID,
+
 	groupID *uuid.UUID,
+
 	input upload.CreatePresignUrlRequest,
+
 	position int,
+
 ) (*upload.UploadResult, error) {
 
-	var currentPost *models.Post
-	var err error
-
-	// 1. Validate Input
-
-	if position < 1 {
-		return nil, apperror.ErrBadRequest
-	}
-
-	if input.FileName == "" ||
+	if position < 1 ||
+		input.FileName == "" ||
 		input.ContentType == "" ||
 		input.Size <= 0 {
 		return nil, apperror.ErrBadRequest
 	}
 
-	if input.FileName == "" || input.ContentType == "" || input.Size <= 0 {
-		return nil, apperror.ErrBadRequest
-	}
-	// 2. Check Existing Post
+	var currentPost *models.Post
+
+	var err error
+
+	// 1. Check Existing Post
 
 	if postID != uuid.Nil {
+
 		currentPost, err = u.post.GetPostByID(
 			ctx,
 			userID,
@@ -81,25 +86,40 @@ func (u *postImageService) Create(
 
 		if err != nil {
 
-			return nil, err
+			if !errors.Is(err, sql.ErrNoRows) {
+				return nil, err
+			}
+
+			// 2. Post Not Found -> Create Draft
+
+			currentPost, err = u.post.CreatePost(
+				ctx,
+				userID,
+				groupID,
+				nil,
+			)
+
+			if err != nil {
+				return nil, err
+			}
 
 		}
 
 	} else {
 
-		// 3. Create Draft Post
-
-		var content *string
+		// 3. No PostID -> Create Draft
 
 		currentPost, err = u.post.CreatePost(
 			ctx,
 			userID,
 			groupID,
-			content,
+			nil,
 		)
 
 		if err != nil {
+
 			return nil, err
+
 		}
 
 	}
@@ -107,13 +127,18 @@ func (u *postImageService) Create(
 	// 4. Create Presigned Upload
 
 	result, err := u.upload.CreatePresignedUpload(
+
 		ctx,
+
 		userID,
+
 		input,
 	)
 
 	if err != nil {
+
 		return nil, err
+
 	}
 
 	// 5. Attach PostID
@@ -121,8 +146,8 @@ func (u *postImageService) Create(
 	result.PostID = currentPost.ID
 
 	return result, nil
-}
 
+}
 func (u *postImageService) CompleteUpload(
 	ctx context.Context,
 	userID string,
@@ -162,6 +187,7 @@ func (u *postImageService) CompleteUpload(
 
 	// 4. Create PostImage
 	image := &PostImage{
+		ID:       utils.NewUUID(),
 		PostID:   currentPost.ID,
 		FileID:   fileID,
 		Position: position,

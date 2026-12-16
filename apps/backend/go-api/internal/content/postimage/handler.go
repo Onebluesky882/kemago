@@ -24,7 +24,6 @@ func NewHandler(service Service) Handler {
 }
 
 func (h *postImageHandler) HandlerCreatePostImage(c fiber.Ctx) error {
-
 	userID, ok := c.Locals("userID").(string)
 	if !ok {
 		return fiber.ErrUnauthorized
@@ -35,7 +34,6 @@ func (h *postImageHandler) HandlerCreatePostImage(c fiber.Ctx) error {
 	if err := c.Bind().Body(&body); err != nil {
 		return fiber.ErrBadRequest
 	}
-
 	if body.PostID == uuid.Nil || body.Position < 1 {
 		return fiber.ErrBadRequest
 	}
@@ -65,7 +63,6 @@ func (h *postImageHandler) HandlerCreatePostImage(c fiber.Ctx) error {
 }
 
 func (h *postImageHandler) HandlerCompleteUpload(c fiber.Ctx) error {
-
 	userID, ok := c.Locals("userID").(string)
 	if !ok {
 		return fiber.ErrUnauthorized
@@ -74,14 +71,10 @@ func (h *postImageHandler) HandlerCompleteUpload(c fiber.Ctx) error {
 	var body CompleteUploadRequest
 
 	if err := c.Bind().Body(&body); err != nil {
-		return fiber.ErrBadRequest
-	}
+		return err
 
+	}
 	if body.FileID == uuid.Nil || body.PostID == uuid.Nil {
-		return fiber.ErrBadRequest
-	}
-
-	if body.Position < 1 {
 		return fiber.ErrBadRequest
 	}
 

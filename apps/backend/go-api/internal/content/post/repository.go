@@ -64,15 +64,15 @@ func (r *postRepository) GetPostByGroupID(ctx context.Context, groupID uuid.UUID
 }
 
 func (r *postRepository) GetPostByID(ctx context.Context, userID string, postID uuid.UUID) (*models.Post, error) {
-	var posts *models.Post
-	err := r.db.NewSelect().Model(&posts).
-		Where("userID = ? ", userID).
-		Where("id = ?", postID).
-		Where("user_id = ?", userID).
-		Order("created_at DESC").Scan(ctx)
+
+	post := new(models.Post)
+	err := r.db.NewSelect().
+		Model(post).
+		Where("p.id = ?", postID).
+		Where("p.user_id = ? ", userID).Scan(ctx)
 
 	if err != nil {
 		return nil, err
 	}
-	return posts, nil
+	return post, nil
 }

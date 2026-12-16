@@ -11,7 +11,9 @@ type CreatePostImageRequest struct {
 	Position    int        `json:"position"`
 }
 type CompleteUploadRequest struct {
-	FileID   uuid.UUID `json:"fileID"`
-	PostID   uuid.UUID `json:"postID"`
-	Position int       `json:"position"`
+	FileID uuid.UUID `json:"file_id"`
+
+	PostID uuid.UUID `json:"post_id"`
+
+	Position int `json:"position"`
 }
