@@ -2,6 +2,7 @@ package server
 
 import (
 	"go-api/internal/content/post"
+	"go-api/internal/content/postimage"
 	"go-api/internal/group"
 	"go-api/internal/member"
 	"go-api/internal/storage"
@@ -69,6 +70,9 @@ func RegisterRoutes(
 
 	// group member domain
 	member.Register(protected, s.db.DB())
+
+	// post-image domain
+	postimage.Register(protected, s.db.DB(), r2)
 
 	// list api
 	for _, routes := range s.App.Stack() {

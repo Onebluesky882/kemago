@@ -1,11 +1,14 @@
 package post
 
 import (
+	"github.com/google/uuid"
+
 	"github.com/gofiber/fiber/v3"
 )
 
 type Handler interface {
 	HandlerCreatePost(c fiber.Ctx) error
+	HandlerGetPostByID(c fiber.Ctx) error
 }
 
 type handlerPost struct {
@@ -39,4 +42,27 @@ func (h *handlerPost) HandlerCreatePost(c fiber.Ctx) error {
 	}
 
 	return c.Status(fiber.StatusCreated).JSON(result)
+}
+
+func (h *handlerPost) HandlerGetPostByID(c fiber.Ctx) error {
+	ctx := c.Context()
+	userID, ok := c.Locals("userID").(string)
+	if !ok {
+		return fiber.NewError(fiber.StatusUnauthorized, "unauthorized")
+	}
+
+	// 1. Get Post ID from URL
+	postID, err := uuid.Parse(c.Params("id"))
+	if err != nil {
+		return fiber.ErrBadRequest
+	}
+
+	// 2. Get Post
+	post, err := h.service.GetPostByID(ctx, userID, postID)
+	if err != nil {
+		return err
+	}
+
+	return c.Status(fiber.StatusOK).JSON(post)
+
 }

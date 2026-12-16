@@ -3,18 +3,20 @@ package post
 import (
 	"context"
 	apperror "go-api/internal/appHandleError"
-	"go-api/internal/content"
 	"go-api/internal/group"
 	"go-api/internal/member"
+	"go-api/internal/models"
 	"go-api/internal/utils"
 
 	"github.com/google/uuid"
 )
 
 type Service interface {
-	CreatePost(ctx context.Context, userID string, groupID *uuid.UUID, content *string) (*content.Post, error)
+	CreatePost(ctx context.Context, userID string, groupID *uuid.UUID, content *string) (*models.Post, error)
 
-	GetPostByGroupID(ctx context.Context, userID string, groupID uuid.UUID) ([]content.Post, error)
+	GetPostByGroupID(ctx context.Context, userID string, groupID uuid.UUID) ([]models.Post, error)
+
+	GetPostByID(ctx context.Context, userID string, postID uuid.UUID) (*models.Post, error)
 }
 
 type postService struct {
@@ -31,7 +33,7 @@ func NewService(repo Repository, group group.Service, member member.Service) Ser
 	}
 }
 
-func (u *postService) CreatePost(ctx context.Context, userID string, groupID *uuid.UUID, contentText *string) (*content.Post, error) {
+func (u *postService) CreatePost(ctx context.Context, userID string, groupID *uuid.UUID, contentText *string) (*models.Post, error) {
 
 	if groupID != nil {
 
@@ -55,7 +57,7 @@ func (u *postService) CreatePost(ctx context.Context, userID string, groupID *uu
 
 	}
 
-	post := &content.Post{
+	post := &models.Post{
 		ID:      utils.NewUUID(),
 		UserID:  userID,
 		GroupID: groupID,
@@ -70,11 +72,15 @@ func (u *postService) CreatePost(ctx context.Context, userID string, groupID *uu
 	return post, nil
 }
 
-func (u *postService) GetPostByGroupID(ctx context.Context, userID string, groupID uuid.UUID) ([]content.Post, error) {
+func (u *postService) GetPostByGroupID(ctx context.Context, userID string, groupID uuid.UUID) ([]models.Post, error) {
 
 	if err := u.member.CanAccessGroup(ctx, userID, groupID); err != nil {
 		return nil, err
 	}
 
 	return u.repo.GetPostByGroupID(ctx, groupID)
+}
+
+func (u *postService) GetPostByID(ctx context.Context, userID string, postID uuid.UUID) (*models.Post, error) {
+	return u.repo.GetPostByID(ctx, userID, postID)
 }

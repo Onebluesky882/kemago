@@ -1,4 +1,4 @@
-package content
+package models
 
 import (
 	"time"
@@ -20,13 +20,14 @@ type Post struct {
 	UserID        string     `bun:"user_id,notnull"`
 	GroupID       *uuid.UUID `bun:"group_id,type:uuid" json:"group_id"`
 	Content       *string    `bun:"content"`
+	Status        string     `bun:"status,notnull,default:'draft'"`
 	CreatedAt     time.Time  `bun:"created_at,nullzero,default:current_timestamp"`
 	UpdatedAt     time.Time  `bun:"updated_at,nullzero,default:current_timestamp"`
 
 	// relation
-	Images   []Image   `bun:"rel:has-many,join:id=post_id"`
-	Videos   []Video   `bun:"rel:has-many,join:id=post_id"`
-	Comments []Comment `bun:"rel:has-many,join:id=post_id"`
+	Images   []PostImage `bun:"rel:has-many,join:id=post_id"`
+	Videos   []Video     `bun:"rel:has-many,join:id=post_id"`
+	Comments []Comment   `bun:"rel:has-many,join:id=post_id"`
 }
 
 type Reaction struct {
@@ -76,14 +77,5 @@ type Video struct {
 	FileID        uuid.UUID `bun:"file_id,type:uuid,notnull"`
 	Duration      int       `bun:"duration,notnull,default:0"`
 	Thumbnail     *string   `bun:"thumbnail"`
-	CreatedAt     time.Time `bun:"created_at,nullzero,default:current_timestamp"`
-}
-
-type Image struct {
-	bun.BaseModel `bun:"table:post_images,alias:pi"`
-	ID            uuid.UUID `bun:"id,pk,type:uuid"`
-	PostID        uuid.UUID `bun:"post_id,type:uuid,notnull"`
-	FileID        uuid.UUID `bun:"file_id,type:uuid,notnull"`
-	Position      int       `bun:"position,notnull,default:0"`
 	CreatedAt     time.Time `bun:"created_at,nullzero,default:current_timestamp"`
 }

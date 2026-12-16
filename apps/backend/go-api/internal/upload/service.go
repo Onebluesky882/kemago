@@ -4,7 +4,8 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"go-api/internal/file"
+
+	"go-api/internal/models"
 	"go-api/internal/storage"
 	"os"
 	"strings"
@@ -63,7 +64,7 @@ func (u *uploadService) CreatePresignedUpload(ctx context.Context, userID string
 	}
 
 	// 4. Create file metadata
-	file := &file.File{
+	file := &models.File{
 		ID:          id,
 		UserID:      userID,
 		FileKey:     fileKey,

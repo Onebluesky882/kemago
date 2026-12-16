@@ -3,15 +3,16 @@ package upload
 import (
 	"context"
 	"fmt"
-	"go-api/internal/file"
+
+	"go-api/internal/models"
 
 	"github.com/google/uuid"
 	"github.com/uptrace/bun"
 )
 
 type Repository interface {
-	Create(ctx context.Context, file *file.File) error
-	FindByID(ctx context.Context, fileID uuid.UUID) (*file.File, error)
+	Create(ctx context.Context, file *models.File) error
+	FindByID(ctx context.Context, fileID uuid.UUID) (*models.File, error)
 	UpdateStatus(ctx context.Context, fileID uuid.UUID, userID string, status string, publicURL string) error
 }
 
@@ -25,7 +26,7 @@ func NewRepository(db *bun.DB) Repository {
 	}
 }
 
-func (r *fileRepository) Create(ctx context.Context, file *file.File) error {
+func (r *fileRepository) Create(ctx context.Context, file *models.File) error {
 	_, err := r.db.NewInsert().
 		Model(file).
 		Exec(ctx)
@@ -35,7 +36,7 @@ func (r *fileRepository) Create(ctx context.Context, file *file.File) error {
 func (r *fileRepository) UpdateStatus(ctx context.Context, fileID uuid.UUID, userID string, status string, publicURL string) error {
 
 	result, err := r.db.NewUpdate().
-		Model((*file.File)(nil)).
+		Model((*models.File)(nil)).
 		Set("status = ?", status).
 		Set("public_url = ?", publicURL).
 		Where("id = ?", fileID).
@@ -57,8 +58,8 @@ func (r *fileRepository) UpdateStatus(ctx context.Context, fileID uuid.UUID, use
 	return nil
 }
 
-func (r *fileRepository) FindByID(ctx context.Context, fileID uuid.UUID) (*file.File, error) {
-	file := new(file.File)
+func (r *fileRepository) FindByID(ctx context.Context, fileID uuid.UUID) (*models.File, error) {
+	file := new(models.File)
 	err := r.db.NewSelect().
 		Model(file).
 		Where("id = ?", fileID).

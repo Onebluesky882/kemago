@@ -9,7 +9,8 @@ type CreatePresignUrlRequest struct {
 }
 
 type UploadResult struct {
-	FileID    uuid.UUID `json:"fileId"`
-	UploadURL string    `json:"uploadUrl"`
-	FileKey   string    `json:"fileKey"`
+	PostID    uuid.UUID `json:"post_id"`
+	FileID    uuid.UUID `json:"file_id"`
+	UploadURL string    `json:"upload_url"`
+	FileKey   string    `json:"file_key"`
 }
