@@ -4,7 +4,7 @@ import (
 	"context"
 	apperror "go-api/internal/appHandleError"
 	"go-api/internal/group"
-	"go-api/internal/member"
+	groupMember "go-api/internal/group_member"
 	"go-api/internal/models"
 	"go-api/internal/utils"
 
@@ -22,10 +22,10 @@ type Service interface {
 type postService struct {
 	repo   Repository
 	group  group.Service
-	member member.Service
+	member groupMember.Service
 }
 
-func NewService(repo Repository, group group.Service, member member.Service) Service {
+func NewService(repo Repository, group group.Service, member groupMember.Service) Service {
 	return &postService{
 		repo:   repo,
 		group:  group,

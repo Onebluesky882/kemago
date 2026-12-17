@@ -1,6 +1,6 @@
 import { authClient } from "./auth-client";
-
-const API_URL = process.env.EXPO_PUBLIC_API_URL;
+//EXPO_PUBLIC_API_URL
+const API_URL = "http://192.168.1.35:8080";
 
 export async function apiClient<T>(endpoint: string, options?: RequestInit): Promise<T> {
 	const { data, error } = await authClient.token();

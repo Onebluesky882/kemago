@@ -20,11 +20,14 @@ type Post struct {
 	UserID        string     `bun:"user_id,notnull"`
 	GroupID       *uuid.UUID `bun:"group_id,type:uuid" json:"group_id"`
 	Content       *string    `bun:"content"`
+	LocationID    *uuid.UUID `bun:"location_id,type:uuid" json:"location_id,omitempty"`
 	Status        string     `bun:"status,notnull,default:'draft'"`
 	CreatedAt     time.Time  `bun:"created_at,nullzero,default:current_timestamp"`
 	UpdatedAt     time.Time  `bun:"updated_at,nullzero,default:current_timestamp"`
+	ShowLocation  bool       `bun:"show_location,notnull,default:false" json:"show_location"`
 
 	// relation
+	Location *Location   `bun:"rel:belongs-to,join:location_id=id"`
 	Images   []PostImage `bun:"rel:has-many,join:id=post_id"`
 	Videos   []Video     `bun:"rel:has-many,join:id=post_id"`
 	Comments []Comment   `bun:"rel:has-many,join:id=post_id"`

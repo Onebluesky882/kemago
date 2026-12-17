@@ -4,6 +4,7 @@
 	"main": "expo-router/entry",
 	"dependencies": {
 		"@better-auth/expo": "^1.7.18",
+		"@dahab-tech/react-native-media-editor": "^0.3.2",
 		"@expo/vector-icons": "^15.1.1",
 		"@lottiefiles/dotlottie-react-native": "^0.13.0",
 		"@shopify/flash-list": "2.3.2",

@@ -28,6 +28,9 @@ func CreateTables(ctx context.Context, tx *bun.Tx) error {
 		(*models.Comment)(nil),
 		(*models.Reaction)(nil),
 		(*models.Story)(nil),
+		(*models.UserFollow)(nil),
+		(*models.UserSetting)(nil),
+		(*models.Location)(nil),
 	}
 
 	for _, model := range models {

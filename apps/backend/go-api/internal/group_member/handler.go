@@ -1,4 +1,4 @@
-package member
+package groupmember
 
 import (
 	"go-api/internal/models"

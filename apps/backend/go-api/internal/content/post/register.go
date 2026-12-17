@@ -2,7 +2,7 @@ package post
 
 import (
 	"go-api/internal/group"
-	"go-api/internal/member"
+	groupmember "go-api/internal/group_member"
 
 	"github.com/uptrace/bun"
 
@@ -17,8 +17,8 @@ func Register(router fiber.Router, db *bun.DB) {
 	groupService := group.NewService(groupRepo)
 
 	// Member
-	memberRepo := member.NewRepository(db)
-	memberService := member.NewService(memberRepo, groupRepo)
+	memberRepo := groupmember.NewRepository(db)
+	memberService := groupmember.NewService(memberRepo, groupRepo)
 
 	service := NewService(repo, groupService, memberService)
 	handler := NewHandler(service)

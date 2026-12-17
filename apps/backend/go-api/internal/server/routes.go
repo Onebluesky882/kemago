@@ -4,7 +4,8 @@ import (
 	"go-api/internal/content/post"
 	"go-api/internal/content/postimage"
 	"go-api/internal/group"
-	"go-api/internal/member"
+	groupMember "go-api/internal/group_member"
+
 	"go-api/internal/storage"
 	"go-api/internal/upload"
 	"log"
@@ -69,7 +70,7 @@ func RegisterRoutes(
 	group.Register(protected, s.db.DB())
 
 	// group member domain
-	member.Register(protected, s.db.DB())
+	groupMember.Register(protected, s.db.DB())
 
 	// post-image domain
 	postimage.Register(protected, s.db.DB(), r2)

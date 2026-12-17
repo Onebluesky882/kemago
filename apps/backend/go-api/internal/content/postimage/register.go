@@ -3,7 +3,7 @@ package postimage
 import (
 	"go-api/internal/content/post"
 	"go-api/internal/group"
-	"go-api/internal/member"
+	groupMember "go-api/internal/group_member"
 	"go-api/internal/storage"
 	"go-api/internal/upload"
 
@@ -24,8 +24,8 @@ func Register(router fiber.Router, db *bun.DB, r2 *storage.R2Service) {
 	groupService := group.NewService(groupRepo)
 
 	// Member
-	memberRepo := member.NewRepository(db)
-	memberService := member.NewService(memberRepo, groupRepo)
+	memberRepo := groupMember.NewRepository(db)
+	memberService := groupMember.NewService(memberRepo, groupRepo)
 
 	// post
 	postRepo := post.NewRepository(db)

@@ -1,6 +1,8 @@
 package post
 
 import (
+	"fmt"
+
 	"github.com/google/uuid"
 
 	"github.com/gofiber/fiber/v3"
@@ -25,7 +27,8 @@ func (h *handlerPost) HandlerCreatePost(c fiber.Ctx) error {
 	ctx := c.Context()
 
 	var body CreatePostRequest
-
+	fmt.Printf("body: %+v\n", body)
+	fmt.Println("HandlerCreatePost")
 	if err := c.Bind().Body(&body); err != nil {
 		return fiber.NewError(fiber.StatusBadRequest, "invalid request body")
 	}
@@ -38,6 +41,7 @@ func (h *handlerPost) HandlerCreatePost(c fiber.Ctx) error {
 	result, err := h.service.CreatePost(ctx, userID, body.GroupID, body.Content)
 
 	if err != nil {
+		fmt.Println("Create UserSetting Error:", err)
 		return err
 	}
 
